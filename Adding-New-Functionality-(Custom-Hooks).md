@@ -1,0 +1,1 @@
+This page will go over how to add new functionality (via custom hooks) to the mobile app
