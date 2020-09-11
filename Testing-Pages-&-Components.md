@@ -1,0 +1,1 @@
+This page will go over how to add test Pages and Components in the mobile app
