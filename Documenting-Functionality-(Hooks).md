@@ -1,0 +1,1 @@
+This page will go over how to document functionality (hooks) in the mobile app
