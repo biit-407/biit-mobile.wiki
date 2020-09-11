@@ -1,0 +1,1 @@
+This page will go over how to add a new page to the mobile app
