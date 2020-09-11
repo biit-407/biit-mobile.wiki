@@ -1,0 +1,1 @@
+This page will go over how to test Functionality (hooks) in the mobile app
