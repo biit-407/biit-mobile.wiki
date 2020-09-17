@@ -5,6 +5,7 @@ In React version 16 hooks were introduced. Hooks are a powerful way to make func
 - [When Should I Add a Hook](#When-Should-I-Add-a-Hook)
 - [Where Should I Add a Hook](#Where-Should-I-Add-a-Hook)
 - [Hook Structure](#Hook-Structure)
+  * [Documentation](#Documentation)
 
 # When Should I Add a Hook
 Hooks are very powerful and the basis for all functionality in this project. Given that all functionality regardless of whether or not it is reused should be packaged as a hook. This will provide 2 advantages: 1, components will be cleaner and can be developed independent from their functionality. 2, component functionality will never need to be converted to a hook (it should already exist), so when we need to copy or adapt a components functionality the hook will already exist. The design choice for creating a new hook is where to place the hook. This will be covered in the next section.
@@ -14,3 +15,46 @@ This is the main design choice for hooks, determining the scope. For this we wil
 
 
 # Hook Structure
+Every hook has 2 main parts that are required (documentation, body) if these parts are not present for each hook then the hook is not complete and should not be pushed or used in production code. This section will outline each part of the hook and go over best practices for those parts
+
+## Documentation
+This is the most important section of the hook. That is because the goal of hooks is re-usability so this section must make the usage of the hook clear and concise. A good documentation section will include the following 
+- **description** this is a 1 or 2 sentence overview of the hook and its usage
+- **example** this should be an actual code example of a hook being used in a component
+- **parameters** if the hook takes parameters then they should be documented one by one with what each of them is used for and is expecting
+- **returns** this section should outline what your hook is going to return. this is crucial for helping others use the hook properly and should be as verbose as needed. 
+
+### Example
+```typescript
+// in file "useCounter.tsx"
+
+// the file name should be the same as the hook name (only 1 public hook per file)
+
+/**
+ * @description a hook that keeps a dynamic count
+ * 
+ * @example
+ * ```typescript
+ * const ExampleComponent = () => {
+ *     const [increment, decrement, count] = useCounter(0);
+ * 
+ *     return (
+ *         <>         
+ *             <Text>{count}</Text>
+ *             <Button title={"increment"} onClick={e => increment()} />
+ *             <Button title={"decrement"} onClick={e => decrement()} />
+ *         </>
+ *     )
+ * }
+ * 
+ * @param initialCount the initial count of the counter
+ * 
+ * @returns an increment function which will increment the count by 1, a decrement function which
+ * will decrement the count by 1 and the count itself `[increment, decrement, count]`
+ */
+const useCounter = (initialCount: number = 0) => {
+ ...
+}
+```
+
+  
