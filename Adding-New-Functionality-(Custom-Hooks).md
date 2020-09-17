@@ -6,6 +6,8 @@ In React version 16 hooks were introduced. Hooks are a powerful way to make func
 - [Where Should I Add a Hook](#Where-Should-I-Add-a-Hook)
 - [Hook Structure](#Hook-Structure)
   * [Documentation](#Documentation)
+  * [Body](#Body)
+- [Full Example](#Full-Example)
 
 # When Should I Add a Hook
 Hooks are very powerful and the basis for all functionality in this project. Given that all functionality regardless of whether or not it is reused should be packaged as a hook. This will provide 2 advantages: 1, components will be cleaner and can be developed independent from their functionality. 2, component functionality will never need to be converted to a hook (it should already exist), so when we need to copy or adapt a components functionality the hook will already exist. The design choice for creating a new hook is where to place the hook. This will be covered in the next section.
@@ -57,4 +59,78 @@ const useCounter = (initialCount: number = 0) => {
 }
 ```
 
-  
+## Body
+The body of a hook should be concise implementation but easy to understand and modify / adapt as well. Since all hooks are different there aren't many concrete rules for implementing hooks, just follow the general code standards when building them. 
+
+### Example
+```typescript
+// in file "useCounter.tsx"
+import { useState } from 'react';
+
+// documentation goes here ...
+const useCounter = (initialCount: number = 0) => {
+    const [count, setCount] = useState(initialCount)
+
+    const increment = () => {
+        setCount(count + 1)
+    }
+
+    const decrement = () => {
+        setCount(count - 1)
+    }
+
+    return [increment, decrement, count]
+}
+
+// make sure to export the public hook as default
+
+export default useCounter;
+```
+
+# Full Example
+```typescript
+// in file "useCounter.tsx"
+import { useState } from 'react';
+
+// the file name should be the same as the hook name (only 1 public hook per file)
+
+/**
+ * @description a hook that keeps a dynamic count
+ * 
+ * @example
+ * ```typescript
+ * const ExampleComponent = () => {
+ *     const [increment, decrement, count] = useCounter(0);
+ * 
+ *     return (
+ *         <>         
+ *             <Text>{count}</Text>
+ *             <Button title={"increment"} onClick={e => increment()} />
+ *             <Button title={"decrement"} onClick={e => decrement()} />
+ *         </>
+ *     )
+ * }
+ * 
+ * @param initialCount the initial count of the counter
+ * 
+ * @returns an increment function which will increment the count by 1, a decrement function which
+ * will decrement the count by 1 and the count itself `[increment, decrement, count]`
+ */
+const useCounter = (initialCount: number = 0) => {
+    const [count, setCount] = useState(initialCount)
+
+    const increment = () => {
+        setCount(count + 1)
+    }
+
+    const decrement = () => {
+        setCount(count - 1)
+    }
+
+    return [increment, decrement, count]
+}
+
+// make sure to export the public hook as default
+
+export default useCounter;
+```
