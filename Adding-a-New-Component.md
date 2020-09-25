@@ -7,7 +7,7 @@ React Native is a powerful component based framework. In order to use this effec
 - [Restyle](#Restyle)
   - [Updating The Application Style](#Updating-The-Application-Style)
     - [Adding a New Predefined Value](#Adding-a-New-Predefined-Value)
-    - [Adding a New Predefined Theme](#Adding-a-New-Predefined-Theme)
+    - [Adding a New Predefined Variant](#Adding-a-New-Predefined-Variant)
 - [Component Structure](#Component-Structure)
 
 # When Should I Add a Component
@@ -29,7 +29,7 @@ If all of the conditions above are met the next step is to add the component. Be
 Restyle is a type-enforced system for building UI components in React Native with TypeScript. We use in this project to speed up development time and keep components and styles consistent across the application. This section will cover how to update and modify the application theme as well as integrating it into a component. For full documentation on how to use restyle visit the official [restyle documentation](https://github.com/Shopify/restyle).
 
 ## Updating The Application Style
-In the `src` folder of the project there is a file `theme.tsx`. This file is where the global theme is defined. For customizability it provides different values for sizing, spacing and color as well as some predefined themes for different components (e.g. link). There are 2 different modifications you might make to this file. Adding a new named value (such as a color or size) or adding a new predefined theme (e.g. big button, small text, etc...). 
+In the `src` folder of the project there is a file `theme.tsx`. This file is where the global theme is defined. For customizability it provides different values for sizing, spacing and color as well as some predefined themes for different components (e.g. link). There are 2 different modifications you might make to this file. Adding a new named value (such as a color or size) or adding a new predefined variant (e.g. big button, small text, etc...). 
 > NOTE: how we are only adding to the existing theme, this is by design because removing or adjusting an existing value may break the application
 
 ### Adding a New Predefined Value
@@ -57,7 +57,31 @@ const theme = createTheme({
 })
 ```
 
-### Adding a New Predefined Theme
+### Adding a New Predefined Variant
+A variant is a specific style for a component or type of component. These should be used wherever possible because they can best define the base style of a component. Below is an example of some text variants defined in the theme object 
+
+```typescript
+const theme = createTheme({
+  textVariants: {
+    header: {
+      fontSize: 24,
+      fontWeight: "bold",
+      color: "primaryText",
+    },
+    body: {
+      fontSize: 16,
+      color: "primaryText",
+    },
+    link: {
+      textDecorationLine: "underline",
+      fontSize: 16,
+      color: "primaryText",
+    },
+  },
+  // ...
+});
+
+```
 
 ## Using Restyle in Components
 
