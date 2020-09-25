@@ -8,6 +8,9 @@ React Native is a powerful component based framework. In order to use this effec
   - [Updating The Application Style](#Updating-The-Application-Style)
     - [Adding a New Predefined Value](#Adding-a-New-Predefined-Value)
     - [Adding a New Predefined Variant](#Adding-a-New-Predefined-Variant)
+  - [Using Restyle in Components](#Using-Restyle-in-Components)
+    - [Creating a Restyle Component](#Creating-a-Restyle-Component)
+    - [Using Predefined Theme Values and Variants in Components](#Using-Predefined-Theme-Values-and-Variants-in-Components)
 - [Component Structure](#Component-Structure)
 
 # When Should I Add a Component
@@ -84,8 +87,31 @@ const theme = createTheme({
 ```
 
 ## Using Restyle in Components
+Restyle should be applied to all components that directly render elements on the screen. It does not need to be applied to components like pages or containers that are just collections of rendered components (e.g. a button or text field).
 
 ### Creating a Restyle Component
+In order to use the themes we defined above (see [Updating The Application Style](#Updating-The-Application-Style)) you need to use one of the `create` hooks provided by the restyle API. Below is an example of a restyle component definition within the application. 
+
+```typescript
+import { createText } from "@shopify/restyle";
+
+import { Theme } from "../../theme";
+
+const Text = createText<Theme>();
+
+export default Text;
+```
+
+### Using Predefined Theme Values and Variants in Components
+This is the final step when building a component with restyle, combining the component with the theme. Below is a simple example using the `Text` component from above and the `header` variant from the previous section.
+
+```typescript
+import Text from "../themed/Text";
+
+const CreateAccountHeader = () => {
+    return <Text variant="header">Create your account</Text>
+}
+```
 
 # Component Structure
 To keep the all code in the application easily maintainable all components should follow the following structure
