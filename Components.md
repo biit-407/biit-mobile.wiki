@@ -14,6 +14,10 @@ React Native is a powerful component based framework. In order to use this effec
 - [Component Structure](#Component-Structure)
   - [Imports](#Imports)
   - [Prop Definitions](#Prop-Definitions)
+  - [Style Definitions](#Style-Definitions)
+  - [Functional Component](#Functional-Component)
+  - [Full Component](#Full-Component)
+- [Exporting](#Exporting)
 
 # When Should I Add a Component
 Over-modularization is a very real and dangerous consequence of using components. Often times developers fall into the habit of building components before determining if or where they are going to be used in the application. To prevent this Components should only be added when the 3 following conditions are met
@@ -137,6 +141,8 @@ import { Theme } from "../../theme";
 This is one of the two optional sections. Prop definitions are only required for components that take in props. To help other developers prop definitions need to follow a strict structure and should always include documentation and types for each prop. For naming conventions the name of a components prop definition should be the name of the component followed by "Props". All prop definitions should be a `type`. 
 
 ```typescript
+// imports ...
+
 type ThemedButtonProps = {
   /**
    * @description the text to be displayed on the button
@@ -148,5 +154,104 @@ type ThemedButtonProps = {
    */
   onPress: () => void;
 };
+
+// other sections ...
 ```
 
+## Style Definitions
+If you need to define styles outside of the global style in `src\theme.tsx` it should be defined in the following way. NOTE: only styles that are related to very specific formatting or layouts should be defined locally. Everything else should be defined globally.
+
+```typescript
+// imports and prop definitions ...
+
+// NOTE: no documentation is needed for local styles but may 
+// be helpful if removing or modifying a style could break the 
+// application.
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
+
+// other sections
+```
+
+## Functional Component
+This project uses react v16+ so all components should be functional. That meaning they are defined using the function syntax (see [here](https://www.robinwieruch.de/react-function-component)). At this point the component should only do what it is intended to do in as simply as possible. Documentation for each component is also required. 
+
+```typescript
+// imports, prop definitions, and style definitions ...
+
+/**
+ * @description a button using the primary global theme
+ */
+export default function ThemedButton({ onPress, title }: ThemedButtonProps) {
+  const theme = useTheme<Theme>();
+  return (
+    <Button
+      title={title}
+      onPress={onPress}
+      buttonStyle={{ backgroundColor: theme.colors.buttonPrimaryBackground }}
+      titleStyle={{ color: theme.colors.buttonPrimaryText }}
+    />
+  );
+}
+```
+
+## Full Component
+Here is a full component using code from the previous sections
+```typescript
+import React from "react";
+import { useTheme } from "@shopify/restyle";
+import { Button } from "react-native-elements";
+import { Theme } from "../../theme";
+
+type ThemedButtonProps = {
+  /**
+   * @description the text to be displayed on the button
+   */
+  title: string;
+
+  /**
+   * @description callback function for when the button is pressed
+   */
+  onPress: () => void;
+};
+
+/**
+ * @description a button using the primary global theme
+ */
+export default function ThemedButton({ onPress, title }: ThemedButtonProps) {
+  const theme = useTheme<Theme>();
+  return (
+    <Button
+      title={title}
+      onPress={onPress}
+      buttonStyle={{ backgroundColor: theme.colors.buttonPrimaryBackground }}
+      titleStyle={{ color: theme.colors.buttonPrimaryText }}
+    />
+  );
+}
+
+// The component itself should be a default export from its definition file
+export default ThemedButton;
+
+// The component props should also be exported from its definition file as well 
+export ThemedButtonProps;
+```
+
+# Exporting
+Any component that is designed to be "public" or accessible throughout the application should be exported both from its definition file and from an `index.tsx` file in the same directory as the component file. Below is an example of a component being exported in an `index.tsx` file.
+
+```typescript
+export { default as ThemedButton } from "./ThemedButton";
+// relative imports can be used here since this file and 
+// ThemedButton are in the same directory 
+
+export { ThemedButtonProps } from "./ThemedButton";
+// The props should be exposed as well 
+
+```
