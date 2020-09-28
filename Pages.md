@@ -1,1 +1,12 @@
-This page will go over how to add a new page to the mobile app
+# Overview
+
+# When to Add a New Page
+
+# Where to Add a New Page
+
+# Page Structure
+
+# Routing
+
+# Protected Pages
+
