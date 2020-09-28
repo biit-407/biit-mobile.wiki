@@ -12,6 +12,8 @@ React Native is a powerful component based framework. In order to use this effec
     - [Creating a Restyle Component](#Creating-a-Restyle-Component)
     - [Using Predefined Theme Values and Variants in Components](#Using-Predefined-Theme-Values-and-Variants-in-Components)
 - [Component Structure](#Component-Structure)
+  - [Imports](#Imports)
+  - [Prop Definitions](#Prop-Definitions)
 
 # When Should I Add a Component
 Over-modularization is a very real and dangerous consequence of using components. Often times developers fall into the habit of building components before determining if or where they are going to be used in the application. To prevent this Components should only be added when the 3 following conditions are met
@@ -114,4 +116,37 @@ const CreateAccountHeader = () => {
 ```
 
 # Component Structure
-To keep the all code in the application easily maintainable all components should follow the following structure
+To keep the all code in the application easily maintainable all components should follow the same structure. In this structure there are 4 different sections, imports, prop definitions, style definitions and the functional component itself. Any code that doesn't fall into one of these sections most likely does not belong in component files. 
+
+## Imports
+For components this should be a relatively simple section. There are just a few rules to follow to keep things consistent. 
+1. only import what you need
+2. use named imports where possible (mainly for other project components and hooks
+
+```typescript
+// example import for component
+import React from "react";
+import { useTheme } from "@shopify/restyle";
+import { Button } from "react-native-elements";
+import { Theme } from "../../theme";
+
+// other sections ... 
+```
+
+## Prop Definitions
+This is one of the two optional sections. Prop definitions are only required for components that take in props. To help other developers prop definitions need to follow a strict structure and should always include documentation and types for each prop. For naming conventions the name of a components prop definition should be the name of the component followed by "Props". All prop definitions should be a `type`. 
+
+```typescript
+type ThemedButtonProps = {
+  /**
+   * @description the text to be displayed on the button
+   */
+  title: string;
+
+  /**
+   * @description callback function for when the button is pressed
+   */
+  onPress: () => void;
+};
+```
+
