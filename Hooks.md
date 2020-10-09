@@ -8,6 +8,7 @@ In React version 16 hooks were introduced. Hooks are a powerful way to make func
   * [Documentation](#Documentation)
   * [Body](#Body)
 - [Full Example](#Full-Example)
+- [Testing](#Testing)
 
 # When Should I Add a Hook
 Hooks are very powerful and the basis for all functionality in this project. Given that all functionality regardless of whether or not it is reused should be packaged as a hook. This will provide 2 advantages: 1, components will be cleaner and can be developed independent from their functionality. 2, component functionality will never need to be converted to a hook (it should already exist), so when we need to copy or adapt a components functionality the hook will already exist. The design choice for creating a new hook is where to place the hook. This will be covered in the next section.
@@ -134,3 +135,6 @@ const useCounter = (initialCount: number = 0) => {
 
 export default useCounter;
 ```
+
+# Testing
+All hooks should be tested manually in their in-app use cases to ensure functionality
