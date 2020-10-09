@@ -16,7 +16,7 @@ For the most part, our sprint planning backlog defines which pages are needed. H
 
 # Where to Add a New Page
 If the conditions above are met, the next step is adding the new page. Each page is contained in a single .tsx file, and incorporates modules and components from elsewhere in the application. Page files are organized into directories of related functionality, and new additions should be organized this way. For instance, if you wanted to add a new page that displayed all of the other members of the communities you are a part of, and the 3 conditions above are satisfied, you should place the new file under the `community` directory.
-![tst](https://imgur.com/XF5TRJJ)
+![tst](https://i.imgur.com/XF5TRJJ.png)
 
 # Page Structure
 
