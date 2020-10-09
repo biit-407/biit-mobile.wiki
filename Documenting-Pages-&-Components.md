@@ -1,1 +1,0 @@
-This page will go over how to document a page or component in the mobile app
