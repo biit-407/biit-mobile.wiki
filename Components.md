@@ -18,6 +18,7 @@ React Native is a powerful component based framework. In order to use this effec
   - [Functional Component](#Functional-Component)
   - [Full Component](#Full-Component)
 - [Exporting](#Exporting)
+- [Testing](#Testing)
 
 # When Should I Add a Component
 Over-modularization is a very real and dangerous consequence of using components. Often times developers fall into the habit of building components before determining if or where they are going to be used in the application. To prevent this Components should only be added when the 3 following conditions are met
@@ -255,3 +256,6 @@ export { ThemedButtonProps } from "./ThemedButton";
 // The props should be exposed as well 
 
 ```
+# Testing
+
+All components should be tested manually to ensure functionality and UX quality 
